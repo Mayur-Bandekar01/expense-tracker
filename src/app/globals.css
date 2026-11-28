@@ -3,42 +3,234 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #FAFAFA;
-  --bg-card: #FFFFFF;
-  --bg-card-subtle: #F5F5F5;
-  --border-subtle: rgba(197, 3, 55, 0.1);
-  --border-active: #C50337;
-  --text-main: #0A0A0A;
-  --text-muted: #6B6B6B;
-  --color-primary: #C50337;
-  --color-lavender: #E84D6D;
-  --color-income: #10B981;
+  /* Light Theme Palette (Midnight Fern) — default for system light & explicit light */
+  --fern-950: #0A1412;
+  --fern-900: #17322E;
+  --fern-700: #27524B;
+  --fern-500: #4D7B73;
+  --fern-300: #8FB8AE;
+  --fern-100: #DCEBE6;
+
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow: rgba(10, 20, 18, 0.15);
+
+  --bg-app: #DCEBE6;
+  --bg-card: var(--glass);
+  --bg-card-subtle: rgba(255, 255, 255, 0.35);
+  --bg-ink: #F3F9F7;
+  --bg-wine: rgba(77, 123, 115, 0.1);
+  --burgundy: #8FB8AE;
+  --garnet: #27524B;
+  --crimson: #27524B;
+  --rose: #27524B;
+  --blush: #4D7B73;
+  --border-subtle: rgba(143, 184, 174, 0.5);
+  --border-active: #4D7B73;
+  --text-main: #0A1412;
+  --text-primary: #0A1412;
+  --text-muted: #27524B;
+  --color-primary: #27524B;
+  --color-lavender: #4D7B73;
+  --color-income: #1E8E63;
   --color-expense: #C50337;
-  --color-crimson: #C50337;
-  --color-crimson-glow: rgba(197, 3, 55, 0.3);
-  --color-crimson-subtle: rgba(197, 3, 55, 0.06);
+  --color-crimson: #27524B;
+  --color-crimson-glow: rgba(77, 123, 115, 0.25);
+  --color-crimson-subtle: rgba(77, 123, 115, 0.08);
+
+  /* Light-theme UI tokens (Midnight Fern) */
+  --bg-void: #0A1412;
+  --logo-icon: #DCEBE6;
+  --logo-plate: #17322E;
+  --logo-plate-lg: #0A1412;
+  --logo-glow: rgba(77, 123, 115, 0.3);
+  --hero-text: #DCEBE6;
+  --hero-text-muted: #DCEBE6;
+  --hero-accent-text: #DCEBE6;
+  --hero-dot: #2DD4A0;
+  --hero-success: #2DD4A0;
+  --success: #1E8E63;
+  --pill-text: #17322E;
+  --pill-inset: rgba(77, 123, 115, 0.2);
+  --tile-bg: rgba(255, 255, 255, 0.6);
+  --tile-border: #8FB8AE;
+  --tile-border-hover: #4D7B73;
+  --tile-glow: rgba(77, 123, 115, 0.3);
+  --card-border: rgba(255, 255, 255, 0.7);
+  --divider: rgba(39, 82, 75, 0.2);
+  --toggle-icon-active: #DCEBE6;
+  --toggle-system-bg: #27524B;
+  --toggle-system-text: #DCEBE6;
+  --toggle-shadow: rgba(10, 20, 18, 0.15);
+  --link-underline: currentColor;
+  --cta-border: rgba(255, 255, 255, 0.7);
+  --cta-shadow: rgba(10, 20, 18, 0.15);
+  --cta-hover-bg: none;
+  --cta-hover-color: #4D7B73;
+  --cta-hover-glow: rgba(77, 123, 115, 0.4);
+
+  /* 3D vault card tokens (light: fern accents on dark card) */
+  --vault-glow: rgba(143, 184, 174, 0.35);
+  --vault-shadow: rgba(77, 123, 115, 0.2);
+  --vault-bg: linear-gradient(135deg, #0A1412 0%, #17322E 48%, #27524B 100%);
+  --vault-card-glow: rgba(77, 123, 115, 0.35);
+  --vault-plate: rgba(23, 50, 46, 0.9);
+  --vault-card-border: rgba(255, 255, 255, 0.15);
+  --vault-accent: #4D7B73;
+  --vault-accent-soft: rgba(77, 123, 115, 0.25);
+  --vault-accent-border: rgba(143, 184, 174, 0.5);
+  --vault-accent-text: #DCEBE6;
+  --vault-label: #DCEBE6;
+  --vault-track: #8FB8AE;
+  --vault-fill: linear-gradient(90deg, #4D7B73, #27524B);
+  --vault-income-text: #2DD4A0;
+
+  /* Gradients — Light */
+  --grad-page: radial-gradient(ellipse at 15% 0%, rgba(143,184,174,.55), transparent 55%),
+               radial-gradient(ellipse at 90% 100%, rgba(77,123,115,.25), transparent 50%),
+               linear-gradient(160deg, #DCEBE6 0%, #C4DDD5 55%, #8FB8AE 100%);
+  --grad-hero: linear-gradient(165deg, #0A1412 0%, #17322E 35%, #27524B 70%, #4D7B73 100%);
+  --grad-hero-reverse: linear-gradient(180deg, #8FB8AE 0%, #27524B 50%, #0A1412 100%);
+  --grad-button: linear-gradient(135deg, #4D7B73 0%, #27524B 50%, #17322E 100%);
+  --grad-border: linear-gradient(135deg, rgba(143,184,174,.6), rgba(220,235,230,0) 50%, rgba(143,184,174,.3));
+}
+
+[data-theme="light"] {
+  --fern-950: #0A1412;
+  --fern-900: #17322E;
+  --fern-700: #27524B;
+  --fern-500: #4D7B73;
+  --fern-300: #8FB8AE;
+  --fern-100: #DCEBE6;
+
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --shadow: rgba(10, 20, 18, 0.15);
+
+  --bg-app: #DCEBE6;
+  --bg-card: var(--glass);
+  --bg-card-subtle: rgba(255, 255, 255, 0.35);
+  --bg-ink: #F3F9F7;
+  --bg-wine: rgba(77, 123, 115, 0.1);
+  --burgundy: #8FB8AE;
+  --garnet: #27524B;
+  --crimson: #27524B;
+  --rose: #27524B;
+  --blush: #4D7B73;
+  --border-subtle: rgba(143, 184, 174, 0.5);
+  --border-active: #4D7B73;
+  --text-main: #0A1412;
+  --text-primary: #0A1412;
+  --text-muted: #27524B;
+  --color-primary: #27524B;
+  --color-lavender: #4D7B73;
+  --color-income: #1E8E63;
+  --color-expense: #C50337;
+  --color-crimson: #27524B;
+  --color-crimson-glow: rgba(77, 123, 115, 0.25);
+  --color-crimson-subtle: rgba(77, 123, 115, 0.08);
+
+  /* Light-theme UI tokens (Midnight Fern) */
+  --bg-void: #0A1412;
+  --logo-icon: #DCEBE6;
+  --logo-plate: #17322E;
+  --logo-plate-lg: #0A1412;
+  --logo-glow: rgba(77, 123, 115, 0.3);
+  --hero-text: #DCEBE6;
+  --hero-text-muted: #DCEBE6;
+  --hero-accent-text: #DCEBE6;
+  --hero-dot: #2DD4A0;
+  --hero-success: #2DD4A0;
+  --success: #1E8E63;
+  --pill-text: #17322E;
+  --pill-inset: rgba(77, 123, 115, 0.2);
+  --tile-bg: rgba(255, 255, 255, 0.6);
+  --tile-border: #8FB8AE;
+  --tile-border-hover: #4D7B73;
+  --tile-glow: rgba(77, 123, 115, 0.3);
+  --card-border: rgba(255, 255, 255, 0.7);
+  --divider: rgba(39, 82, 75, 0.2);
+  --toggle-icon-active: #DCEBE6;
+  --toggle-system-bg: #27524B;
+  --toggle-system-text: #DCEBE6;
+  --toggle-shadow: rgba(10, 20, 18, 0.15);
+  --link-underline: currentColor;
+  --cta-border: rgba(255, 255, 255, 0.7);
+  --cta-shadow: rgba(10, 20, 18, 0.15);
+  --cta-hover-bg: none;
+  --cta-hover-color: #4D7B73;
+  --cta-hover-glow: rgba(77, 123, 115, 0.4);
+
+  /* 3D vault card tokens (light: fern accents on dark card) */
+  --vault-glow: rgba(143, 184, 174, 0.35);
+  --vault-shadow: rgba(77, 123, 115, 0.2);
+  --vault-bg: linear-gradient(135deg, #0A1412 0%, #17322E 48%, #27524B 100%);
+  --vault-card-glow: rgba(77, 123, 115, 0.35);
+  --vault-plate: rgba(23, 50, 46, 0.9);
+  --vault-card-border: rgba(255, 255, 255, 0.15);
+  --vault-accent: #4D7B73;
+  --vault-accent-soft: rgba(77, 123, 115, 0.25);
+  --vault-accent-border: rgba(143, 184, 174, 0.5);
+  --vault-accent-text: #DCEBE6;
+  --vault-label: #DCEBE6;
+  --vault-track: #8FB8AE;
+  --vault-fill: linear-gradient(90deg, #4D7B73, #27524B);
+  --vault-income-text: #2DD4A0;
+
+  /* Gradients — Light */
+  --grad-page: radial-gradient(ellipse at 15% 0%, rgba(143,184,174,.55), transparent 55%),
+               radial-gradient(ellipse at 90% 100%, rgba(77,123,115,.25), transparent 50%),
+               linear-gradient(160deg, #DCEBE6 0%, #C4DDD5 55%, #8FB8AE 100%);
+  --grad-hero: linear-gradient(165deg, #0A1412 0%, #17322E 35%, #27524B 70%, #4D7B73 100%);
+  --grad-hero-reverse: linear-gradient(180deg, #8FB8AE 0%, #27524B 50%, #0A1412 100%);
+  --grad-button: linear-gradient(135deg, #4D7B73 0%, #27524B 50%, #17322E 100%);
+  --grad-border: linear-gradient(135deg, rgba(143,184,174,.6), rgba(220,235,230,0) 50%, rgba(143,184,174,.3));
 }
 
 .dark {
+  /* Dark Theme Palette (Default) */
+  --bg-void: #02060E;
+  --bg-ink: #14050E;
+  --bg-wine: #2B0714;
+  --burgundy: #5C0A25;
+  --garnet: #8E0230;
+  --crimson: #C50337;
+  --rose: #E5446B;
+  --blush: #FF8FA9;
+  --text-primary: #FBEFF2;
+  --text-muted: #BFA4AC;
+
   --bg-app: #02060E;
-  --bg-card: #0A0F1A;
-  --bg-card-subtle: #0F1419;
-  --border-subtle: rgba(197, 3, 55, 0.12);
+  --bg-card: #14050E;
+  --bg-card-subtle: #2B0714;
+  --border-subtle: rgba(197, 3, 55, 0.25);
   --border-active: #C50337;
-  --text-main: #F5F5F5;
-  --text-muted: #8B8B8B;
+  --text-main: #FBEFF2;
+  --text-muted: #BFA4AC;
   --color-primary: #C50337;
-  --color-lavender: #E84D6D;
-  --color-income: #34d399;
+  --color-lavender: #E5446B;
+  --color-income: #2DD4A0;
   --color-expense: #C50337;
   --color-crimson: #C50337;
   --color-crimson-glow: rgba(197, 3, 55, 0.35);
-  --color-crimson-subtle: rgba(197, 3, 55, 0.08);
+  --color-crimson-subtle: rgba(197, 3, 55, 0.12);
+
+  /* Gradients */
+  --grad-page: radial-gradient(ellipse at 20% 0%, rgba(197,3,55,.28), transparent 55%),
+               radial-gradient(ellipse at 90% 100%, rgba(197,3,55,.22), transparent 50%),
+               linear-gradient(160deg, #02060E 0%, #14050E 50%, #2B0714 100%);
+  --grad-hero: linear-gradient(165deg, #02060E 0%, #2B0714 35%, #8E0230 70%, #C50337 100%);
+  --grad-hero-reverse: linear-gradient(180deg, #C50337 0%, #5C0A25 45%, #02060E 100%);
+  --grad-button: linear-gradient(135deg, #E5446B 0%, #C50337 50%, #8E0230 100%);
+  --grad-border: linear-gradient(135deg, rgba(197,3,55,.6), rgba(2,6,14,0) 50%, rgba(197,3,55,.3));
 }
 
 /* ── Baseline with Ambient Depth ─────────── */
 body {
   background-color: var(--bg-app);
+  background-image: var(--grad-page);
+  background-attachment: fixed;
+  background-size: cover;
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
@@ -50,11 +242,11 @@ body {
 
 .dark body {
   background-color: var(--bg-app);
+  background-image: var(--grad-page);
   color: var(--text-main);
 }
 
 /* ── Financial Numbers: Tabular, No Ligatures ─────────── */
-/* Geist Mono tabular-nums + disable ligatures so ₹1,234.56 doesn't ligate */
 .font-mono-tabular,
 .font-numbers {
   font-variant-numeric: tabular-nums;
@@ -62,7 +254,7 @@ body {
   font-feature-settings: "tnum" 1, "liga" 0, "calt" 0;
 }
 
-/* Ensure Geist Sans loads with proper fallbacks for Windows/macOS/Linux rendering */
+/* Ensure Geist Sans loads with proper fallbacks */
 @font-face {
   font-family: 'Geist Sans Fallback';
   src: local('system-ui'), local('-apple-system'), local('BlinkMacSystemFont'), local('Segoe UI'), local('Roboto');
@@ -85,29 +277,31 @@ body {
   position: relative;
   background-color: var(--bg-card);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-bottom-color: rgba(15, 23, 42, 0.14);
+  border: 1px solid var(--border-subtle);
+  border-bottom-color: var(--burgundy);
   box-shadow:
     inset 0 1px 0 0 #ffffff,
-    0 1px 2px 0 rgba(15, 23, 42, 0.04),
-    0 6px 16px -3px rgba(15, 23, 42, 0.05),
-    0 2px 0 0 rgba(15, 23, 42, 0.03);
+    0 1px 2px 0 var(--shadow),
+    0 6px 16px -3px var(--shadow),
+    0 2px 0 0 rgba(143, 184, 174, 0.08);
   border-radius: 1.25rem;
   transform: translate3d(0, 0, 0);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .card-3d:hover,
 .surface-card:hover,
 .holo-panel:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: rgba(99, 102, 241, 0.25);
-  border-bottom-color: rgba(99, 102, 241, 0.35);
+  border-color: var(--border-active);
+  border-bottom-color: var(--garnet);
   box-shadow:
     inset 0 1px 0 0 #ffffff,
-    0 4px 8px -2px rgba(15, 23, 42, 0.05),
-    0 12px 24px -4px rgba(99, 102, 241, 0.08),
-    0 3px 0 0 rgba(99, 102, 241, 0.08);
+    0 4px 8px -2px var(--shadow),
+    0 12px 24px -4px rgba(77, 123, 115, 0.15),
+    0 3px 0 0 rgba(77, 123, 115, 0.12);
 }
 
 .card-3d:active,
@@ -117,21 +311,23 @@ body {
   transition-duration: 0.08s;
   box-shadow:
     inset 0 1px 0 0 #ffffff,
-    0 1px 2px -1px rgba(15, 23, 42, 0.1),
-    0 4px 8px -2px rgba(99, 102, 241, 0.08);
+    0 1px 2px -1px var(--shadow),
+    0 4px 8px -2px rgba(77, 123, 115, 0.1);
 }
 
 .dark .card-3d,
 .dark .surface-card,
 .dark .holo-panel {
   background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(197, 3, 55, 0.03) 0%, rgba(255, 255, 255, 0) 100%);
+  background-image: linear-gradient(180deg, rgba(197, 3, 55, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
   border-color: var(--border-subtle);
-  border-bottom-color: rgba(197, 3, 55, 0.18);
+  border-bottom-color: rgba(197, 3, 55, 0.25);
   box-shadow:
-    inset 0 1px 0 0 rgba(197, 3, 55, 0.06),
-    0 4px 16px -2px rgba(0, 0, 0, 0.5),
-    0 2px 0 0 rgba(197, 3, 55, 0.12);
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.08),
+    0 4px 16px -2px rgba(2, 6, 14, 0.6),
+    0 2px 0 0 rgba(197, 3, 55, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .dark .card-3d:hover,
@@ -139,10 +335,10 @@ body {
 .dark .holo-panel:hover {
   transform: translate3d(0, -2px, 0);
   border-color: var(--border-active);
-  border-bottom-color: rgba(197, 3, 55, 0.45);
+  border-bottom-color: rgba(197, 3, 55, 0.5);
   box-shadow:
-    inset 0 1px 0 0 rgba(197, 3, 55, 0.12),
-    0 10px 28px -4px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.15),
+    0 10px 28px -4px rgba(2, 6, 14, 0.8),
     0 3px 0 0 var(--color-crimson-glow);
 }
 
@@ -152,8 +348,8 @@ body {
   transform: translate3d(0, 1px, 0);
   transition-duration: 0.08s;
   box-shadow:
-    inset 0 1px 0 0 rgba(197, 3, 55, 0.1),
-    0 1px 2px -1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.12),
+    0 1px 2px -1px rgba(2, 6, 14, 0.4),
     0 4px 8px -2px var(--color-crimson-subtle);
 }
 
@@ -177,8 +373,14 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+/* ── Selection Color ───────────────────────────────────────────── */
+::selection {
+  background-color: var(--color-primary);
+  color: #fff;
 }
 
 /* ── Minimal iOS-Style Scrollbar ─────────────────────────────── */
@@ -190,11 +392,11 @@ a:focus-visible {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--burgundy);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--garnet);
 }
 
 .dark ::-webkit-scrollbar-thumb {
@@ -210,7 +412,7 @@ a:focus-visible {
   color-scheme: dark;
 }
 
-/* ── Text Wrap Utilities (B1) ──────────────────────────────────── */
+/* ── Text Wrap Utilities ──────────────────────────────────── */
 .text-wrap-balance {
   text-wrap: balance;
 }
@@ -252,7 +454,7 @@ a:focus-visible {
   }
 }
 
-/* ── Base Motion Curve (B7) ───────────────────────────────────── */
+/* ── Base Motion Curve ───────────────────────────────────── */
 .ease-base {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

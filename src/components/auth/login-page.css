@@ -1,0 +1,386 @@
+/* Login Page Scoped Styles */
+/* Only applies when on the login page - does not affect other routes */
+
+.lp-root {
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  background-color: var(--lp-bg-app);
+  background-image: var(--lp-grad-page);
+  background-attachment: fixed;
+  background-size: cover;
+  color: var(--lp-text-main, #06242B);
+}
+
+/* Light Theme (Teal-Aqua) - Login Page Only */
+.lp-root[data-lp-theme="light"] {
+  /* Teal-Aqua Palette */
+  --lp-teal-950: #06242B;
+  --lp-teal-700: #126471;
+  --lp-teal-500: #22B5BA;
+  --lp-teal-300: #8DE5DA;
+  --lp-teal-100: #E4FCF5;
+
+  /* Helpers */
+  --lp-glass: rgba(255, 255, 255, 0.6);
+  --lp-glass-border: rgba(255, 255, 255, 0.75);
+  --lp-shadow: rgba(6, 36, 43, 0.15);
+  --lp-glow: rgba(34, 181, 186, 0.35);
+
+  /* Page and card backgrounds */
+  --lp-bg-app: #E4FCF5;
+  --lp-bg-card: rgba(255, 255, 255, 0.7);
+  --lp-bg-ink: #F4FEFB;
+  --lp-bg-wine: rgba(34, 181, 186, 0.08);
+
+  /* Borders and accents */
+  --lp-teal-border: #8DE5DA;
+  --lp-teal-border-hover: #22B5BA;
+
+  /* Text */
+  --lp-text-main: #06242B;
+  --lp-text-primary: #06242B;
+  --lp-text-muted: #126471;
+  --lp-text-on-dark: #E4FCF5;
+
+  /* Borders and effects */
+  --lp-border-subtle: #8DE5DA;
+  --lp-border-active: #22B5BA;
+
+  /* Semantic tokens */
+  --lp-color-primary: #22B5BA;
+  --lp-color-success: #167A4F;
+  --lp-color-income: #167A4F;
+  --lp-color-expense: #C50337;
+
+  /* Gradients */
+  --lp-grad-page: radial-gradient(ellipse at 10% 100%, rgba(141,229,218,.7), transparent 55%),
+                  radial-gradient(ellipse at 90% 0%, rgba(34,181,186,.28), transparent 50%),
+                  linear-gradient(160deg, #E4FCF5 0%, #CFF4EC 55%, #8DE5DA 100%);
+  --lp-grad-hero: linear-gradient(165deg, #06242B 0%, #0A3640 40%, #126471 100%);
+  --lp-grad-hero-reverse: linear-gradient(180deg, #22B5BA 0%, #126471 50%, #06242B 100%);
+  --lp-grad-button: linear-gradient(135deg, #126471 0%, #06242B 100%);
+  --lp-grad-logo: linear-gradient(135deg, #126471 0%, #06242B 100%);
+
+  /* Hero text on dark card */
+  --lp-hero-text: #E4FCF5;
+  --lp-hero-text-muted: #E4FCF5;
+  --lp-hero-dot: #8DE5DA;
+  --lp-bg-void: #06242B;
+  --lp-hero-surface: linear-gradient(160deg, #06242B 0%, #126471 100%);
+  --lp-hero-glow: rgba(34, 181, 186, 0.35);
+  --lp-hero-heartbeat: #8DE5DA;
+
+  /* Live Sync chip */
+  --lp-livesync-bg: rgba(141, 229, 218, 0.18);
+  --lp-livesync-text: #E4FCF5;
+  --lp-livesync-icon: #8DE5DA;
+
+  /* UPI chip */
+  --lp-upi-bg: rgba(141, 229, 218, 0.18);
+  --lp-upi-arrow: #8DE5DA;
+  --lp-upi-border: #8DE5DA;
+
+  /* Budget Shield */
+  --lp-budget-track: #126471;
+  --lp-budget-fill: linear-gradient(90deg, #22B5BA, #8DE5DA);
+
+  /* Pills */
+  --lp-pill-bg: rgba(34, 181, 186, 0.14);
+  --lp-pill-border: #8DE5DA;
+  --lp-pill-text: #126471;
+  --lp-pill-icon: #126471;
+
+  /* Feature tiles */
+  --lp-tile-bg: rgba(255, 255, 255, 0.65);
+  --lp-tile-border: #8DE5DA;
+  --lp-tile-border-hover: #22B5BA;
+
+  /* Theme toggle */
+  --lp-toggle-bg: rgba(255, 255, 255, 0.65);
+  --lp-toggle-border: #8DE5DA;
+  --lp-toggle-active: #126471;
+  --lp-toggle-icon: #E4FCF5;
+
+  /* Dividers and footer */
+  --lp-divider: rgba(18, 100, 113, 0.2);
+  --lp-footer-bg: rgba(255, 255, 255, 0.4);
+  --lp-footer-text: #126471;
+  --lp-footer-border: rgba(18, 100, 113, 0.2);
+
+  /* Focus and selection */
+  --lp-focus-ring: #22B5BA;
+  --lp-selection-bg: #8DE5DA;
+  --lp-selection-text: #06242B;
+
+  /* Typography */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Background for light theme */
+  background-image: var(--lp-grad-page);
+  color: var(--lp-text-main);
+}
+
+/* Dark Theme (crimson/navy-black) - Login Page Only - FROZEN */
+.lp-root[data-lp-theme="dark"] {
+  /* Palette */
+  --lp-bg-void: #02060E;
+  --lp-bg-ink: #14050E;
+  --lp-bg-wine: #2B0714;
+  --lp-burgundy: #5C0A25;
+  --lp-garnet: #8E0230;
+  --lp-crimson: #C50337;
+  --lp-rose: #E5446B;
+  --lp-blush: #FF8FA9;
+  --lp-text-primary: #FBEFF2;
+  --lp-text-muted: #BFA4AC;
+  --lp-text-main: #FBEFF2;
+
+  /* Semantic tokens */
+  --lp-color-primary: #C50337;
+  --lp-color-lavender: #E5446B;
+  --lp-color-income: #2DD4A0;
+  --lp-color-expense: #C50337;
+  --lp-color-crimson: #C50337;
+  --lp-color-crimson-glow: rgba(197, 3, 55, 0.35);
+  --lp-color-crimson-subtle: rgba(197, 3, 55, 0.12);
+
+  /* Gradients */
+  --lp-grad-page: radial-gradient(ellipse at 20% 0%, rgba(197,3,55,.28), transparent 55%),
+                  radial-gradient(ellipse at 90% 100%, rgba(197,3,55,.22), transparent 50%),
+                  linear-gradient(160deg, #02060E 0%, #14050E 50%, #2B0714 100%);
+  --lp-grad-hero: linear-gradient(165deg, #02060E 0%, #2B0714 35%, #8E0230 70%, #C50337 100%);
+  --lp-grad-hero-reverse: linear-gradient(180deg, #C50337 0%, #5C0A25 45%, #02060E 100%);
+  --lp-grad-button: linear-gradient(135deg, #E5446B 0%, #C50337 50%, #8E0230 100%);
+  --lp-grad-border: linear-gradient(135deg, rgba(197,3,55,.6), rgba(2,6,14,0) 50%, rgba(197,3,55,.3));
+
+  /* Effects */
+  --lp-shadow: rgba(0, 0, 0, 0.4);
+  --lp-glass: rgba(20, 5, 14, 0.65);
+  --lp-glass-border: rgba(197, 3, 55, 0.3);
+  --lp-divider: rgba(197, 3, 55, 0.15);
+  --lp-border-subtle: rgba(197, 3, 55, 0.25);
+  --lp-border-active: #C50337;
+
+  /* Background */
+  background-image: var(--lp-grad-page);
+  color: var(--lp-text-primary);
+  --lp-bg-app: #02060E;
+}
+
+/* 3D Card Styles - scoped to login page */
+.lp-root .card-3d,
+.lp-root .surface-card,
+.lp-root .holo-panel {
+  position: relative;
+  background-color: var(--lp-bg-card, var(--bg-card));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid var(--lp-border-subtle, var(--border-subtle));
+  border-bottom-color: var(--lp-burgundy, var(--burgundy), var(--lp-teal-border));
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    0 1px 2px 0 var(--lp-shadow, var(--shadow)),
+    0 6px 16px -3px var(--lp-shadow, var(--shadow)),
+    0 2px 0 0 rgba(143, 184, 174, 0.08);
+  border-radius: 1.25rem;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lp-root .card-3d:hover,
+.lp-root .surface-card:hover,
+.lp-root .holo-panel:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--lp-border-active, var(--border-active), var(--lp-teal-border-hover));
+  border-bottom-color: var(--lp-garnet, var(--garnet), var(--lp-teal-border-hover));
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    0 4px 8px -2px var(--lp-shadow, var(--shadow)),
+    0 12px 24px -4px rgba(77, 123, 115, 0.15),
+    0 3px 0 0 rgba(77, 123, 115, 0.12);
+}
+
+.lp-root .card-3d:active,
+.lp-root .surface-card:active,
+.lp-root .holo-panel:active {
+  transform: translate3d(0, 1px, 0);
+  transition-duration: 0.08s;
+  box-shadow:
+    inset 0 1px 0 0 #ffffff,
+    0 1px 2px -1px var(--lp-shadow, var(--shadow)),
+    0 4px 8px -2px rgba(77, 123, 115, 0.1);
+}
+
+/* Light theme specific card styles */
+.lp-root[data-lp-theme="light"] .card-3d,
+.lp-root[data-lp-theme="light"] .surface-card,
+.lp-root[data-lp-theme="light"] .holo-panel {
+  background-color: var(--lp-glass);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid var(--lp-glass-border);
+  border-bottom-color: #8DE5DA;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px 0 var(--lp-shadow),
+    0 6px 16px -3px var(--lp-shadow),
+    0 2px 0 0 rgba(34, 181, 186, 0.08);
+  border-radius: 1.25rem;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@supports not (backdrop-filter: blur(18px)) {
+  .lp-root[data-lp-theme="light"] .card-3d,
+  .lp-root[data-lp-theme="light"] .surface-card,
+  .lp-root[data-lp-theme="light"] .holo-panel {
+    background-color: #F4FEFB;
+    background-image: none;
+  }
+}
+
+.lp-root[data-lp-theme="light"] .card-3d:hover,
+.lp-root[data-lp-theme="light"] .surface-card:hover,
+.lp-root[data-lp-theme="light"] .holo-panel:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--lp-teal-border-hover);
+  border-bottom-color: #22B5BA;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 4px 8px -2px var(--lp-shadow),
+    0 12px 24px -4px var(--lp-glow),
+    0 3px 0 0 var(--lp-glow);
+}
+
+.lp-root[data-lp-theme="light"] .card-3d:active,
+.lp-root[data-lp-theme="light"] .surface-card:active,
+.lp-root[data-lp-theme="light"] .holo-panel:active {
+  transform: translate3d(0, 1px, 0);
+  transition-duration: 0.08s;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px -1px var(--lp-shadow),
+    0 4px 8px -2px var(--lp-glow);
+}
+
+/* Dark theme card styles remain unchanged */
+.lp-root[data-lp-theme="dark"] .card-3d,
+.lp-root[data-lp-theme="dark"] .surface-card,
+.lp-root[data-lp-theme="dark"] .holo-panel {
+  background-color: var(--lp-bg-card);
+  background-image: linear-gradient(180deg, rgba(197, 3, 55, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  border-color: var(--lp-border-subtle);
+  border-bottom-color: rgba(197, 3, 55, 0.25);
+  box-shadow:
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.08),
+    0 4px 16px -2px rgba(2, 6, 14, 0.6),
+    0 2px 0 0 rgba(197, 3, 55, 0.15);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.lp-root[data-lp-theme="dark"] .card-3d:hover,
+.lp-root[data-lp-theme="dark"] .surface-card:hover,
+.lp-root[data-lp-theme="dark"] .holo-panel:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--lp-border-active);
+  border-bottom-color: rgba(197, 3, 55, 0.5);
+  box-shadow:
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.15),
+    0 10px 28px -4px rgba(2, 6, 14, 0.8),
+    0 3px 0 0 var(--lp-color-crimson-glow);
+}
+
+.lp-root[data-lp-theme="dark"] .card-3d:active,
+.lp-root[data-lp-theme="dark"] .surface-card:active,
+.lp-root[data-lp-theme="dark"] .holo-panel:active {
+  transform: translate3d(0, 1px, 0);
+  transition-duration: 0.08s;
+  box-shadow:
+    inset 0 1px 0 0 rgba(197, 3, 55, 0.12),
+    0 1px 2px -1px rgba(2, 6, 14, 0.4),
+    0 4px 8px -2px var(--lp-color-crimson-subtle);
+}
+
+/* Scoped to login page only - doesn't affect other pages */
+.lp-root ::-webkit-scrollbar-thumb {
+  background: var(--lp-burgundy, var(--burgundy), var(--lp-teal-border));
+}
+
+.lp-root ::-webkit-scrollbar-thumb:hover {
+  background: var(--lp-garnet, var(--garnet), var(--lp-teal-border-hover));
+}
+
+/* Focus styles scoped to login page */
+.lp-root button:focus-visible,
+.lp-root input:focus-visible,
+.lp-root select:focus-visible,
+.lp-root textarea:focus-visible,
+.lp-root a:focus-visible {
+  outline: 2px solid var(--lp-focus-ring, var(--lp-color-primary, var(--color-primary)));
+  outline-offset: 2px;
+}
+
+.lp-root ::selection {
+  background-color: var(--lp-selection-bg, var(--lp-color-primary, var(--color-primary)));
+  color: var(--lp-selection-text, #fff);
+}
+
+/* Google Sign-In Button - scoped to login page */
+.lp-root .lp-google-btn {
+  background: var(--lp-grad-button);
+  border: 1px solid var(--lp-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(34,181,186,0.25);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  opacity: 1;
+}
+.lp-root .lp-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 0 0 2px #22B5BA, 0 6px 20px var(--lp-glow);
+}
+.lp-root .lp-google-btn:active {
+  transform: translateY(2px);
+  background: #06242B;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 8px var(--lp-glow);
+}
+.lp-root .lp-google-btn:disabled {
+  opacity: 0.7;
+}
+
+/* Light theme button overrides */
+.lp-root[data-lp-theme="light"] .lp-google-btn {
+  background: var(--lp-grad-button);
+  border: 1px solid var(--lp-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(34,181,186,0.25);
+}
+.lp-root[data-lp-theme="light"] .lp-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 0 0 2px #22B5BA, 0 6px 20px var(--lp-glow);
+}
+.lp-root[data-lp-theme="light"] .lp-google-btn:active {
+  transform: translateY(2px);
+  background: #06242B;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 8px var(--lp-glow);
+}
+
+/* Dark theme button overrides - FROZEN */
+.lp-root[data-lp-theme="dark"] .lp-google-btn {
+  background: var(--lp-grad-button);
+  border: 1px solid var(--lp-glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(197,3,55,0.25);
+}
+.lp-root[data-lp-theme="dark"] .lp-google-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 6px 20px var(--lp-color-crimson-glow);
+}
+.lp-root[data-lp-theme="dark"] .lp-google-btn:active {
+  transform: translateY(2px);
+  background: #8E0230;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 8px var(--lp-color-crimson-subtle);
+}

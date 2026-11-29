@@ -23,7 +23,7 @@ export default function RootLayout({
       <head>
         <link rel="manifest" href="/manifest.json" />
         <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
-        <meta name="theme-color" content="#f8fafc" />
+        <meta name="theme-color" content="#E4FCF5" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

@@ -3,53 +3,127 @@
 @tailwind utilities;
 
 :root {
-  --bg-app: #FAFAFA;
-  --bg-card: #FFFFFF;
-  --bg-card-subtle: #F5F5F5;
-  --border-subtle: rgba(197, 3, 55, 0.1);
-  --border-active: #C50337;
-  --text-main: #0A0A0A;
-  --text-muted: #6B6B6B;
-  --color-primary: #C50337;
-  --color-lavender: #E84D6D;
-  --color-income: #10B981;
+  /* Light Theme: Teal-Aqua Palette (matching login page) */
+  --bg-app: #E4FCF5;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-subtle: rgba(255, 255, 255, 0.65);
+  --bg-glass: rgba(255, 255, 255, 0.6);
+  --bg-glass-border: rgba(255, 255, 255, 0.75);
+
+  /* Teal-Aqua Core Colors */
+  --teal-950: #06242B;
+  --teal-700: #126471;
+  --teal-500: #22B5BA;
+  --teal-300: #8DE5DA;
+  --teal-100: #E4FCF5;
+
+  /* Semantic Borders */
+  --border-subtle: rgba(141, 229, 218, 0.4);
+  --border-active: #22B5BA;
+  --border-hover: #8DE5DA;
+
+  /* Typography */
+  --text-main: #06242B;
+  --text-muted: #126471;
+  --text-on-dark: #E4FCF5;
+
+  /* Primary Actions */
+  --color-primary: #22B5BA;
+  --color-primary-hover: #126471;
+  --color-primary-glow: rgba(34, 181, 186, 0.35);
+
+  /* Financial Semantic Colors */
+  --color-income: #167A4F;
   --color-expense: #C50337;
+
+  /* Effects */
+  --shadow: rgba(6, 36, 43, 0.15);
+  --glow: rgba(34, 181, 186, 0.35);
+
+  /* Gradients */
+  --grad-page: radial-gradient(ellipse at 10% 100%, rgba(141, 229, 218, .7), transparent 55%),
+    radial-gradient(ellipse at 90% 0%, rgba(34, 181, 186, .28), transparent 50%),
+    linear-gradient(160deg, #E4FCF5 0%, #CFF4EC 55%, #8DE5DA 100%);
+  --grad-button: linear-gradient(135deg, #126471 0%, #06242B 100%);
+
+  /* Legacy crimson for expense highlights only */
   --color-crimson: #C50337;
   --color-crimson-glow: rgba(197, 3, 55, 0.3);
-  --color-crimson-subtle: rgba(197, 3, 55, 0.06);
+  --color-crimson-subtle: rgba(197, 3, 55, 0.08);
+  --color-lavender: #E84D6D;
 }
 
 .dark {
+  /* Dark Theme: Navy-Crimson Palette (frozen, matching login page) */
   --bg-app: #02060E;
   --bg-card: #0A0F1A;
   --bg-card-subtle: #0F1419;
+  --bg-glass: rgba(20, 5, 14, 0.65);
+  --bg-glass-border: rgba(197, 3, 55, 0.3);
+
+  /* Navy-Crimson Core Colors */
+  --bg-void: #02060E;
+  --bg-ink: #14050E;
+  --bg-wine: #2B0714;
+  --burgundy: #5C0A25;
+  --garnet: #8E0230;
+  --crimson: #C50337;
+  --rose: #E5446B;
+  --blush: #FF8FA9;
+
+  /* Semantic Borders */
   --border-subtle: rgba(197, 3, 55, 0.12);
   --border-active: #C50337;
-  --text-main: #F5F5F5;
-  --text-muted: #8B8B8B;
+  --border-hover: rgba(197, 3, 55, 0.4);
+
+  /* Typography */
+  --text-main: #FBEFF2;
+  --text-muted: #BFA4AC;
+  --text-on-dark: #FBEFF2;
+
+  /* Primary Actions */
   --color-primary: #C50337;
-  --color-lavender: #E84D6D;
-  --color-income: #34d399;
+  --color-primary-hover: #E5446B;
+  --color-primary-glow: rgba(197, 3, 55, 0.35);
+
+  /* Financial Semantic Colors */
+  --color-income: #2DD4A0;
   --color-expense: #C50337;
+
+  /* Effects */
+  --shadow: rgba(0, 0, 0, 0.4);
+  --glow: rgba(197, 3, 55, 0.35);
+
+  /* Gradients */
+  --grad-page: radial-gradient(ellipse at 20% 0%, rgba(197, 3, 55, .28), transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(197, 3, 55, .22), transparent 50%),
+    linear-gradient(160deg, #02060E 0%, #14050E 50%, #2B0714 100%);
+  --grad-button: linear-gradient(135deg, #E5446B 0%, #C50337 50%, #8E0230 100%);
+
+  /* Legacy crimson tokens */
   --color-crimson: #C50337;
+  --color-lavender: #E84D6D;
   --color-crimson-glow: rgba(197, 3, 55, 0.35);
   --color-crimson-subtle: rgba(197, 3, 55, 0.08);
 }
 
 /* ── Baseline with Ambient Depth ─────────── */
 body {
-  background-color: var(--bg-app);
+  background: var(--grad-page);
+  background-attachment: fixed;
+  background-size: cover;
   color: var(--text-main);
   min-height: 100vh;
   overflow-x: hidden;
   letter-spacing: -0.015em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background 0.3s ease, color 0.2s ease;
 }
 
 .dark body {
-  background-color: var(--bg-app);
+  background: var(--grad-page);
+  background-attachment: fixed;
   color: var(--text-main);
 }
 
@@ -70,6 +144,7 @@ body {
   descent-override: 25%;
   line-gap-override: 0%;
 }
+
 @font-face {
   font-family: 'Geist Mono Fallback';
   src: local('ui-monospace'), local('SF Mono'), local('Monaco'), local('Consolas');
@@ -83,18 +158,29 @@ body {
 .surface-card,
 .holo-panel {
   position: relative;
-  background-color: var(--bg-card);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-bottom-color: rgba(15, 23, 42, 0.14);
+  background-color: var(--bg-glass);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 100%);
+  border: 1px solid var(--bg-glass-border);
+  border-bottom-color: var(--border-hover);
   box-shadow:
-    inset 0 1px 0 0 #ffffff,
-    0 1px 2px 0 rgba(15, 23, 42, 0.04),
-    0 6px 16px -3px rgba(15, 23, 42, 0.05),
-    0 2px 0 0 rgba(15, 23, 42, 0.03);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px 0 var(--shadow),
+    0 6px 16px -3px var(--shadow),
+    0 2px 0 0 rgba(34, 181, 186, 0.08);
   border-radius: 1.25rem;
   transform: translate3d(0, 0, 0);
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@supports not (backdrop-filter: blur(18px)) {
+
+  .card-3d,
+  .surface-card,
+  .holo-panel {
+    background-color: rgba(244, 254, 251, 0.95);
+  }
 }
 
 .card-3d:hover,
@@ -102,12 +188,12 @@ body {
 .holo-panel:hover {
   transform: translate3d(0, -2px, 0);
   border-color: var(--border-active);
-  border-bottom-color: rgba(15, 23, 42, 0.2);
+  border-bottom-color: var(--color-primary);
   box-shadow:
-    inset 0 1px 0 0 #ffffff,
-    0 4px 8px -2px rgba(15, 23, 42, 0.06),
-    0 12px 24px -4px rgba(15, 23, 42, 0.08),
-    0 3px 0 0 rgba(15, 23, 42, 0.05);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 4px 8px -2px var(--shadow),
+    0 12px 24px -4px var(--glow),
+    0 3px 0 0 var(--glow);
 }
 
 .card-3d:active,
@@ -116,9 +202,9 @@ body {
   transform: translate3d(0, 1px, 0);
   transition-duration: 0.08s;
   box-shadow:
-    inset 0 1px 0 0 #ffffff,
-    0 1px 2px -1px rgba(15, 23, 42, 0.04),
-    0 4px 8px -2px rgba(15, 23, 42, 0.03);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px -1px var(--shadow),
+    0 4px 8px -2px var(--glow);
 }
 
 .dark .card-3d,
@@ -185,6 +271,11 @@ a:focus-visible {
 
 /* ── Selection Color ───────────────────────────────────────────── */
 ::selection {
+  background-color: #8DE5DA;
+  color: #06242B;
+}
+
+.dark ::selection {
   background-color: var(--color-primary);
   color: #fff;
 }
@@ -194,22 +285,26 @@ a:focus-visible {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(197, 3, 55, 0.5);
+  background: var(--border-hover);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(197, 3, 55, 0.8);
+  background: var(--border-active);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: rgba(197, 3, 55, 0.5);
 }
+
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: rgba(197, 3, 55, 0.8);
 }
 
 .dark input,
@@ -222,6 +317,7 @@ a:focus-visible {
 .text-wrap-balance {
   text-wrap: balance;
 }
+
 .text-wrap-pretty {
   text-wrap: pretty;
 }
@@ -231,6 +327,7 @@ a:focus-visible {
   0% {
     transform: translateX(-100%) skewX(-15deg);
   }
+
   100% {
     transform: translateX(200%) skewX(-15deg);
   }
@@ -242,6 +339,7 @@ a:focus-visible {
 
 /* ── Reduced Motion Accessibility ────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   ::before,
   ::after {
@@ -250,6 +348,7 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
   .card-3d:hover,
   .surface-card:hover,
   .holo-panel:hover,
@@ -264,9 +363,11 @@ a:focus-visible {
 .ease-base {
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .duration-base {
   transition-duration: 500ms;
 }
+
 .duration-color {
   transition-duration: 300ms;
 }

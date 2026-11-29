@@ -43,7 +43,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     // Update browser theme-color meta tag for seamless mobile integration
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute("content", resolved === "dark" ? "#0b0f17" : "#f8fafc");
+      metaThemeColor.setAttribute("content", resolved === "dark" ? "#02060E" : "#E4FCF5");
     }
 
     setResolvedTheme(resolved);

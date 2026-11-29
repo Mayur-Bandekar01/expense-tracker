@@ -238,7 +238,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
                   className={cn(
                     "relative flex items-center justify-between px-2.5 py-2 rounded-2xl text-[13px] transition-all duration-150 group select-none active:scale-[0.99]",
                     isActive
-                      ? "bg-gradient-to-b from-white via-indigo-50/60 to-indigo-100/50 dark:from-indigo-950/80 dark:to-slate-900 text-indigo-950 dark:text-white font-semibold border border-indigo-200/80 dark:border-indigo-800/70 shadow-[inset_0_1px_0_#ffffff,0_3px_10px_-2px_rgba(79,70,229,0.12),0_1px_0_rgba(79,70,229,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.4)]"
+                      ? "bg-gradient-to-b from-white via-teal-50/60 to-teal-100/50 dark:from-slate-900 dark:to-slate-900/90 text-teal-950 dark:text-white font-semibold border border-teal-200/80 dark:border-slate-800/70 shadow-[inset_0_1px_0_#ffffff,0_3px_10px_-2px_rgba(34,181,186,0.12),0_1px_0_rgba(34,181,186,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_4px_12px_rgba(0,0,0,0.4)]"
                       : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/50 font-medium border border-transparent"
                   )}
                 >
@@ -248,8 +248,8 @@ export function StatusLayout({ children }: StatusLayoutProps) {
                       className={cn(
                         "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-150",
                         isActive
-                          ? "bg-gradient-to-b from-indigo-500 to-indigo-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_#312e81,0_4px_8px_rgba(79,70,229,0.25)]"
-                          : "bg-slate-100 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:border-indigo-200 dark:group-hover:border-slate-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-none"
+                          ? "bg-gradient-to-b from-teal-500 to-teal-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_#06242B,0_4px_8px_rgba(34,181,186,0.25)]"
+                          : "bg-slate-100 dark:bg-slate-800/90 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70 group-hover:text-teal-600 dark:group-hover:text-teal-400 group-hover:border-teal-200 dark:group-hover:border-slate-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-none"
                       )}
                     >
                       {item.icon}
@@ -264,7 +264,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
                         className={cn(
                           "text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md",
                           isActive
-                            ? "bg-indigo-600 text-white"
+                            ? "bg-teal-600 text-white"
                             : "bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
                         )}
                       >
@@ -272,7 +272,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
                       </span>
                     )}
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 dark:bg-indigo-400 mr-1 shadow-[0_0_6px_rgba(99,102,241,0.8)]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-600 dark:bg-teal-400 mr-1 shadow-[0_0_6px_rgba(34,181,186,0.8)]" />
                     )}
                   </div>
                 </Link>
@@ -291,7 +291,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
         {/* 1. 3D Brand Header */}
         <div className="h-[72px] flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800/80">
           <Link href="/" className="flex items-center gap-3 min-w-0 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-b from-indigo-500 to-indigo-700 border border-indigo-400/30 flex items-center justify-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_0_#312e81,0_6px_12px_-2px_rgba(79,70,229,0.35)] shrink-0 transition-transform duration-150 group-hover:scale-105">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-b from-teal-500 to-teal-700 border border-teal-400/30 flex items-center justify-center text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_0_#06242B,0_6px_12px_-2px_rgba(34,181,186,0.35)] shrink-0 transition-transform duration-150 group-hover:scale-105">
               {animeAccents ? (
                 <span className="text-base leading-none">🍡</span>
               ) : (
@@ -311,7 +311,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
                 <span className="font-extrabold text-[15px] tracking-tight text-slate-900 dark:text-white truncate">
                   Paisa Pulse
                 </span>
-                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/80 text-teal-600 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60">
                   PRO
                 </span>
               </div>
@@ -335,7 +335,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
             <div className="flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               <span>Net Balance</span>
               {animeAccents && (
-                <span suppressHydrationWarning className="text-indigo-600 dark:text-indigo-400 font-mono">
+                <span suppressHydrationWarning className="text-teal-600 dark:text-teal-400 font-mono">
                   Lv.{vitals.level} · {vitals.rank}
                 </span>
               )}
@@ -371,7 +371,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
             >
               <div
                 suppressHydrationWarning
-                className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(79,70,229,0.25)] overflow-hidden"
+                className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-white flex items-center justify-center text-xs font-bold shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(34,181,186,0.25)] overflow-hidden"
               >
                 {vitals?.avatarUrl ? (
                   <img
@@ -386,7 +386,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
               <div className="min-w-0">
                 <p
                   suppressHydrationWarning
-                  className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors"
+                  className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors"
                 >
                   {userName}
                 </p>
@@ -445,7 +445,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
           </button>
 
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-b from-indigo-500 to-indigo-700 flex items-center justify-center text-white text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_#312e81]">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-b from-teal-500 to-teal-700 flex items-center justify-center text-white text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_0_#06242B]">
               {animeAccents ? "🍡" : "₹"}
             </div>
             <span className="font-extrabold text-sm text-slate-900 dark:text-white tracking-tight">
@@ -459,7 +459,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
           <Link
             href="/archives/"
             suppressHydrationWarning
-            className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center text-xs font-bold shadow-sm"
+            className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-white flex items-center justify-center text-xs font-bold shadow-sm"
             title="Open Account Settings"
           >
             {initials}
@@ -479,7 +479,7 @@ export function StatusLayout({ children }: StatusLayoutProps) {
             {/* Drawer Header */}
             <div className="h-16 flex items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-indigo-500 to-indigo-700 flex items-center justify-center text-white text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_0_#312e81]">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-b from-teal-500 to-teal-700 flex items-center justify-center text-white text-xs shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_2px_0_#06242B]">
                   {animeAccents ? "🍡" : "₹"}
                 </div>
                 <div>

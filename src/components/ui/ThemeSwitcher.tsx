@@ -106,13 +106,13 @@ export function ThemeSwitcher({
       id: "light",
       label: "Light Mode",
       icon: <SunIcon className="w-4 h-4 text-amber-500" />,
-      desc: "Clean white & lavender accents",
+      desc: "Soft aqua-mist with teal accents",
     },
     {
       id: "dark",
       label: "Dark Mode",
-      icon: <MoonIcon className="w-4 h-4 text-indigo-400" />,
-      desc: "Elegant obsidian & comfortable contrast",
+      icon: <MoonIcon className="w-4 h-4 text-rose-400" />,
+      desc: "Deep navy with crimson accents",
     },
     {
       id: "system",
@@ -128,7 +128,7 @@ export function ThemeSwitcher({
       return <SystemIcon className="w-4 h-4 text-slate-600 dark:text-slate-300" />;
     }
     if (theme === "dark") {
-      return <MoonIcon className="w-4 h-4 text-indigo-400" />;
+      return <MoonIcon className="w-4 h-4 text-rose-400" />;
     }
     return <SunIcon className="w-4 h-4 text-amber-500" />;
   };
@@ -190,7 +190,7 @@ export function ThemeSwitcher({
           "inline-flex items-center gap-1.5 h-8 px-2.5 rounded-xl text-xs font-medium border transition-all duration-150 select-none",
           "bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/80",
           "border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 shadow-subtle",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-400"
         )}
       >
         <span className="flex items-center justify-center">{getCurrentIcon()}</span>
@@ -274,7 +274,7 @@ export function ThemeSwitcher({
           {/* Active Status indicator footer */}
           <div className="mt-1 pt-2 px-3 pb-1 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500">
             <span>Active: {resolvedTheme === "dark" ? "Dark Mode" : "Light Mode"}</span>
-            {theme === "system" && <span className="font-mono text-indigo-500">OS Sync</span>}
+            {theme === "system" && <span className="font-mono text-teal-500 dark:text-rose-400">OS Sync</span>}
           </div>
         </div>
       )}

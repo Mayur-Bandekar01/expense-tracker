@@ -136,11 +136,10 @@ export function AuthGate({ children }: AuthGateProps) {
               aria-checked={theme === "light"}
               title="Light Mode"
               onClick={() => setTheme("light")}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                theme === "light"
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${theme === "light"
                   ? "bg-[var(--lp-toggle-active)] text-[var(--lp-toggle-icon)] shadow-xs"
                   : "text-[var(--lp-text-muted)] hover:text-[var(--lp-text-primary)]"
-              }`}
+                }`}
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -158,11 +157,10 @@ export function AuthGate({ children }: AuthGateProps) {
               aria-checked={theme === "dark"}
               title="Dark Mode"
               onClick={() => setTheme("dark")}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                theme === "dark"
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${theme === "dark"
                   ? "bg-[var(--lp-crimson, var(--crimson))] text-white shadow-xs"
                   : "text-[var(--lp-text-muted, var(--text-muted))] hover:text-[var(--lp-text-primary, var(--text-primary))]"
-              }`}
+                }`}
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -180,11 +178,10 @@ export function AuthGate({ children }: AuthGateProps) {
               aria-checked={theme === "system"}
               title="System Default"
               onClick={() => setTheme("system")}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                theme === "system"
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${theme === "system"
                   ? "bg-[var(--lp-bg-wine)] text-[var(--lp-text-muted)] shadow-xs"
                   : "text-[var(--lp-text-muted)] hover:text-[var(--lp-text-primary)]"
-              }`}
+                }`}
             >
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -217,8 +214,8 @@ export function AuthGate({ children }: AuthGateProps) {
                     <span>256-Bit Cloud Sync</span>
                   </div>
 
-                  <span className="text-[11px] font-semibold text-emerald-500 dark:text-emerald-400 flex items-center gap-1 animate-in fade-in duration-400 ease-out delay-250">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[11px] font-semibold flex items-center gap-1 animate-in fade-in duration-400 ease-out delay-250" style={{ color: "var(--lp-color-success)" }}>
+                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: "var(--lp-color-success)" }} />
                     Mobile & Desktop Ready
                   </span>
                 </div>
@@ -237,11 +234,18 @@ export function AuthGate({ children }: AuthGateProps) {
                 {authError && (
                   <div
                     role="alert"
-                    className="mb-5 p-3.5 rounded-2xl bg-rose-950/50 border border-rose-800/80 text-rose-200 text-xs flex items-start gap-2.5 animate-in slide-in-from-top-2 duration-300 ease-out"
+                    className="mb-5 p-3.5 rounded-2xl text-xs flex items-start gap-2.5 animate-in slide-in-from-top-2 duration-300 ease-out"
+                    style={{
+                      backgroundColor: "var(--lp-error-bg)",
+                      borderWidth: "1px",
+                      borderStyle: "solid",
+                      borderColor: "var(--lp-error-border)",
+                      color: "var(--lp-error-text)"
+                    }}
                   >
                     <span className="text-sm shrink-0">⚠️</span>
                     <div className="flex-1 leading-relaxed">
-                      <p className="font-bold text-rose-300">
+                      <p className="font-bold" style={{ color: "var(--lp-error-title)" }}>
                         Authentication Notice
                       </p>
                       <p className="mt-0.5">{authError}</p>
@@ -249,7 +253,8 @@ export function AuthGate({ children }: AuthGateProps) {
                     <button
                       type="button"
                       onClick={() => setAuthError(null)}
-                      className="text-rose-400 hover:text-rose-200 p-0.5"
+                      className="p-0.5"
+                      style={{ color: "var(--lp-error-dismiss)" }}
                       aria-label="Dismiss error"
                     >
                       ✕
